@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FoodExpress - Delicious Food Delivered Fast from top Indian and global restaurants near you." />
+  <title>FoodExpress — Delicious Food Delivered Fast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="FoodExpress Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C9 5.2 6.5 8.5 6.5 12.2C6.5 15.6 9 18.5 12 18.5C15 18.5 17.5 15.6 17.5 12.2C17.5 8.5 15 5.2 12 2Z" fill="white"/>
+            <path d="M12 9.5C10.8 11 10 12.4 10 13.8C10 15.1 10.9 16 12 16C13.1 16 14 15.1 14 13.8C14 12.4 13.2 11 12 9.5Z" fill="#fc8019"/>
+            <path d="M7 20.5H17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Food<span>Express</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#restaurants" class="nav-link">Restaurants</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#track-order" class="nav-link">Track Order</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="navSearchBtn" aria-label="Search food" title="Search food">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-btn-label">Cart</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="authBtn">Login / Sign Up</button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#restaurants" class="mobile-nav-link">Restaurants</a>
+      <a href="#categories" class="mobile-nav-link">Categories</a>
+      <a href="#offers" class="mobile-nav-link">Offers</a>
+      <a href="#track-order" class="mobile-nav-link">Track Order</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+      <button type="button" class="btn btn-primary mobile-auth-btn" id="mobileAuthBtn">Login / Sign Up</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg" role="img" aria-label="Fresh Indian and global gourmet dishes"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>Live in 30+ Indian Cities • Express 25-Min Delivery</span>
+        </div>
+        <h1>Delicious Food Delivered Fast!</h1>
+        <p class="hero-subtitle">Order your favorite meals from the best restaurants near you.</p>
+
+        <form class="hero-search-bar" id="heroSearchForm" autocomplete="off">
+          <div class="hero-input-group location-group">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="locationInput"
+              value="Indiranagar, Bengaluru"
+              placeholder="Enter delivery location..."
+              aria-label="Delivery location"
+              list="citySuggestions"
+            />
+            <datalist id="citySuggestions">
+              <option value="Indiranagar, Bengaluru"></option>
+              <option value="Koramangala, Bengaluru"></option>
+              <option value="Bandra West, Mumbai"></option>
+              <option value="Connaught Place, New Delhi"></option>
+              <option value="Jubilee Hills, Hyderabad"></option>
+              <option value="T. Nagar, Chennai"></option>
+              <option value="Koregaon Park, Pune"></option>
+            </datalist>
+            <button type="button" class="detect-btn" id="detectLocationBtn" title="Use sample current location">Locate</button>
+          </div>
+
+          <div class="hero-divider"></div>
+
+          <div class="hero-input-group search-group">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="heroSearchInput"
+              placeholder="Search for biryani, pizza, dosa, burger..."
+              aria-label="Search food items or restaurants"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary hero-order-btn" id="heroOrderBtn">
+            Order Now
+          </button>
+        </form>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>500+</strong>
+            <span>Partner Kitchens</span>
+          </div>
+          <div class="hero-stat">
+            <strong>25 mins</strong>
+            <span>Avg. Delivery</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4.8 ★</strong>
+            <span>Customer Rating</span>
+          </div>
+          <div class="hero-stat">
+            <strong>₹0</strong>
+            <span>Delivery on ₹499+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FOOD CATEGORIES ======================== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Explore Cravings</span>
+            <h2 class="section-title">What's on your mind?</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetCategoryBtn">Show All Categories</button>
+        </div>
+
+        <div class="categories-flex" id="categoriesContainer">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== OFFERS SECTION ======================== -->
+    <section class="section section-tinted" id="offers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Hot Deals</span>
+            <h2 class="section-title">Exclusive Offers &amp; Promo Codes</h2>
+          </div>
+          <span class="section-sub-note">Click any offer to apply instantly at checkout</span>
+        </div>
+
+        <div class="offers-flex">
+          <article class="offer-card offer-red">
+            <div class="offer-badge">NEW USER SPECIAL</div>
+            <h3>30% OFF on First Order</h3>
+            <p>Enjoy flat 30% discount up to ₹150 on your very first FoodExpress feast.</p>
+            <div class="offer-footer">
+              <span class="coupon-pill">Code: <strong>FIRST30</strong></span>
+              <button type="button" class="btn btn-light btn-sm apply-offer-btn" data-coupon="FIRST30">Apply Offer</button>
+            </div>
+          </article>
+
+          <article class="offer-card offer-orange">
+            <div class="offer-badge">MEGA FEAST</div>
+            <h3>Buy 1 Get 1 Free</h3>
+            <p>Order selected combos or ₹399+ meals and unlock ₹120 instant BOGO savings.</p>
+            <div class="offer-footer">
+              <span class="coupon-pill">Code: <strong>BOGOFEAST</strong></span>
+              <button type="button" class="btn btn-light btn-sm apply-offer-btn" data-coupon="BOGOFEAST">Apply Offer</button>
+            </div>
+          </article>
+
+          <article class="offer-card offer-dark">
+            <div class="offer-badge">ZERO DELIVERY FEE</div>
+            <h3>Free Express Delivery</h3>
+            <p>Pay ₹0 delivery fee on all orders above ₹199 from any nearby restaurant.</p>
+            <div class="offer-footer">
+              <span class="coupon-pill">Code: <strong>FREEDEL</strong></span>
+              <button type="button" class="btn btn-light btn-sm apply-offer-btn" data-coupon="FREEDEL">Apply Offer</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== POPULAR RESTAURANTS ======================== -->
+    <section class="section" id="restaurants">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Top Rated Near You</span>
+            <h2 class="section-title">Popular Restaurants in <span id="activeLocationLabel">Indiranagar</span></h2>
+          </div>
+
+          <div class="restaurant-filters" role="group" aria-label="Restaurant quick filters">
+            <button type="button" class="filter-chip active" data-rest-filter="all">All (8)</button>
+            <button type="button" class="filter-chip" data-rest-filter="top-rated">Rating 4.6+</button>
+            <button type="button" class="filter-chip" data-rest-filter="free-delivery">Free Delivery</button>
+            <button type="button" class="filter-chip" data-rest-filter="fast">Under 25 Mins</button>
+          </div>
+        </div>
+
+        <div class="restaurants-flex" id="restaurantsContainer">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FOOD MENU ======================== -->
+    <section class="section section-tinted" id="menu">
+      <div class="container">
+        <div class="section-header menu-header">
+          <div>
+            <span class="section-kicker">Freshly Prepared</span>
+            <h2 class="section-title" id="menuHeading">Signature Dishes &amp; Food Menu</h2>
+          </div>
+
+          <div class="menu-controls">
+            <div class="menu-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="menuSearchInput" placeholder="Filter dishes..." aria-label="Filter menu dishes" />
+            </div>
+
+            <div class="diet-toggle" role="group" aria-label="Dietary filter">
+              <button type="button" class="diet-btn active" data-diet="all">All</button>
+              <button type="button" class="diet-btn" data-diet="veg">
+                <span class="veg-dot-sm"></span> Veg
+              </button>
+              <button type="button" class="diet-btn" data-diet="non-veg">
+                <span class="nonveg-dot-sm"></span> Non-Veg
+              </button>
+            </div>
+
+            <select id="menuSortSelect" class="sort-select" aria-label="Sort dishes">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="menu-category-pills" id="menuCategoryPills" role="tablist" aria-label="Filter dishes by category">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <!-- Active Filter Summary Bar -->
+        <div class="active-filter-bar hidden" id="activeFilterBar">
+          <span id="activeFilterText">Showing filtered items</span>
+          <button type="button" class="btn btn-sm btn-outline" id="clearAllFiltersBtn">Clear Filters</button>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <div class="menu-flex hidden" id="menuLoadingState" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Menu Cards Container -->
+        <div class="menu-flex" id="menuContainer">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <!-- Empty Search/Filter State -->
+        <div class="empty-state hidden" id="menuEmptyState">
+          <div class="empty-state-icon" aria-hidden="true">🍽️</div>
+          <h3>No dishes match your filter</h3>
+          <p>Try clearing your search keyword, dietary filter, or category selection.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetFiltersBtn">Show All Dishes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TRACK ORDER SECTION ======================== -->
+    <section class="section" id="track-order">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Real-Time Updates</span>
+            <h2 class="section-title">Track Your Order</h2>
+          </div>
+          <form class="track-lookup-form" id="trackLookupForm">
+            <input type="text" id="trackOrderIdInput" placeholder="Enter Order ID (e.g. FE-84921)" aria-label="Order ID" />
+            <button type="submit" class="btn btn-primary btn-sm">Track</button>
+          </form>
+        </div>
+
+        <div class="track-card" id="trackOrderCard">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CONTACT SECTION ======================== -->
+    <section class="section section-tinted" id="contact">
+      <div class="container contact-flex">
+        <div class="contact-info-box">
+          <span class="section-kicker">24/7 Support</span>
+          <h2 class="section-title">Need Help With Your Order?</h2>
+          <p>Our dedicated customer care team in India is always ready to assist with live orders, restaurant partnerships, or feedback.</p>
+          <div class="contact-details-list">
+            <div class="contact-detail-item">
+              <span class="contact-icon">📍</span>
+              <div>
+                <strong>Headquarters</strong>
+                <span>100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <span class="contact-icon">📞</span>
+              <div>
+                <strong>Customer Helpline</strong>
+                <span>+91 80 4567 8900 (Toll Free: 1800-202-3663)</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <span class="contact-icon">✉️</span>
+              <div>
+                <strong>Email Support</strong>
+                <span>support@foodexpress.in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contactForm" novalidate>
+          <h3>Send Us a Message</h3>
+          <div class="form-row-flex">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="aarav@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">How can we help?</label>
+            <textarea id="contactMessage" rows="3" placeholder="Tell us about your order, feedback, or query..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div class="footer-col footer-about">
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C9 5.2 6.5 8.5 6.5 12.2C6.5 15.6 9 18.5 12 18.5C15 18.5 17.5 15.6 17.5 12.2C17.5 8.5 15 5.2 12 2Z" fill="white"/>
+              <path d="M12 9.5C10.8 11 10 12.4 10 13.8C10 15.1 10.9 16 12 16C13.1 16 14 15.1 14 13.8C14 12.4 13.2 11 12 9.5Z" fill="#fc8019"/>
+              <path d="M7 20.5H17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">Food<span>Express</span></span>
+        </a>
+        <p>FoodExpress connects food lovers across India with top-rated neighborhood kitchens, delivering hot, fresh meals right to your doorstep in minutes.</p>
+        <div class="social-links" aria-label="Social media">
+          <a href="#contact" class="social-link" aria-label="Instagram" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#contact" class="social-link" aria-label="X Twitter" title="X / Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          </a>
+          <a href="#contact" class="social-link" aria-label="Facebook" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="#contact" class="social-link" aria-label="YouTube" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#restaurants">Popular Restaurants</a></li>
+          <li><a href="#categories">Food Categories</a></li>
+          <li><a href="#menu">Browse Menu</a></li>
+          <li><a href="#offers">Promo Offers</a></li>
+          <li><a href="#track-order">Track Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal &amp; Info</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button></li>
+          <li><button type="button" class="footer-link-btn" data-legal="terms">Terms and Conditions</button></li>
+          <li><a href="#contact">Help &amp; Support</a></li>
+          <li><a href="#offers">Partner Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li>100 Feet Road, Indiranagar, Bengaluru 560038</li>
+          <li>Phone: +91 80 4567 8900</li>
+          <li>Email: support@foodexpress.in</li>
+          <li>Hours: 7:00 AM – 11:59 PM IST</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 FoodExpress Technologies Pvt. Ltd. All rights reserved.</p>
+        <p class="demo-disclaimer">Demo platform for showcase purposes • No real payments are processed.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== SHOPPING CART DRAWER ======================== -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <h2>Your Cart</h2>
+        <span class="drawer-item-pill" id="drawerItemCount">0 items</span>
+      </div>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerBody">
+      <!-- Empty Cart State -->
+      <div class="empty-cart-state" id="emptyCartState">
+        <div class="empty-cart-illustration" aria-hidden="true">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Good food is always cooking! Add your favorite biryani, pizza, or dosa from the menu.</p>
+        <button type="button" class="btn btn-primary" id="browseMenuFromCartBtn">Browse Food Menu</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="cart-items-list hidden" id="cartItemsList"></div>
+    </div>
+
+    <div class="drawer-footer hidden" id="cartDrawerFooter">
+      <div class="coupon-box">
+        <form id="couponForm" class="coupon-form">
+          <input type="text" id="couponInput" placeholder="Enter coupon (FIRST30, BOGOFEAST, FREEDEL)" aria-label="Coupon code" />
+          <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+        </form>
+        <div class="applied-coupon-row hidden" id="appliedCouponRow">
+          <span id="appliedCouponText"></span>
+          <button type="button" class="remove-coupon-btn" id="removeCouponBtn">Remove</button>
+        </div>
+      </div>
+
+      <div class="cart-bill-details">
+        <div class="bill-row">
+          <span>Item Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="bill-row bill-discount hidden" id="cartDiscountRow">
+          <span>Coupon Discount</span>
+          <span id="cartDiscount">-₹0</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery Charge</span>
+          <span id="cartDeliveryFee">₹30</span>
+        </div>
+        <div class="bill-row bill-total">
+          <span>Grand Total</span>
+          <span id="cartGrandTotal">₹0</span>
+        </div>
+      </div>
+
+      <div class="drawer-cta-group">
+        <button type="button" class="btn btn-outline btn-sm" id="clearCartBtn">Clear Cart</button>
+        <button type="button" class="btn btn-primary drawer-checkout-btn" id="proceedCheckoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================== CHECKOUT MODAL ======================== -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="checkoutModalTitle">Secure Demo Checkout</h2>
+          <p class="modal-subtitle">Complete your delivery details below</p>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <div class="modal-body" id="checkoutBody">
+        <div class="demo-banner">
+          <strong>Demo Flow Notice:</strong> This is a demonstration checkout. No real financial transaction or payment is processed.
+        </div>
+
+        <form id="checkoutForm" class="checkout-flex" novalidate>
+          <div class="checkout-form-col">
+            <div class="form-group">
+              <label for="checkoutName">Customer Name *</label>
+              <input type="text" id="checkoutName" placeholder="Full name" required />
+              <span class="field-error" id="checkoutNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="checkoutPhone">Mobile Number *</label>
+              <input type="tel" id="checkoutPhone" placeholder="10-digit mobile number (e.g. 9876543210)" maxlength="10" required />
+              <span class="field-error" id="checkoutPhoneError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="checkoutAddress">Delivery Address *</label>
+              <textarea id="checkoutAddress" rows="3" placeholder="Flat / House No., Building, Street, Landmark, Pincode" required></textarea>
+              <span class="field-error" id="checkoutAddressError"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Payment Method *</label>
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="UPI (Demo)" checked />
+                  <span>UPI / GPay / PhonePe (Demo)</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="Credit / Debit Card (Demo)" />
+                  <span>Credit / Debit Card (Demo)</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+                  <span>Cash on Delivery (Pay on Arrival)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-summary-col">
+            <h3>Order Summary</h3>
+            <div class="checkout-items-list" id="checkoutSummaryItems"></div>
+            <div class="checkout-totals">
+              <div class="bill-row">
+                <span>Subtotal</span>
+                <span id="checkoutSubtotal">₹0</span>
+              </div>
+              <div class="bill-row bill-discount hidden" id="checkoutDiscountRow">
+                <span>Discount</span>
+                <span id="checkoutDiscount">-₹0</span>
+              </div>
+              <div class="bill-row">
+                <span>Delivery Fee</span>
+                <span id="checkoutDelivery">₹0</span>
+              </div>
+              <div class="bill-row bill-total">
+                <span>Total Payable</span>
+                <span id="checkoutTotal">₹0</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn">Place Order</button>
+          </div>
+        </form>
+
+        <!-- Order Success Screen -->
+        <div class="order-success-view hidden" id="orderSuccessView">
+          <div class="success-check" aria-hidden="true">✓</div>
+          <h3>Order Confirmed!</h3>
+          <p id="orderSuccessMessage">Your food is being freshly prepared.</p>
+          <div class="order-id-box">
+            Order ID: <strong id="confirmedOrderId">FE-00000</strong>
+          </div>
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary" id="trackConfirmedOrderBtn">Track Live Order</button>
+            <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Continue Browsing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== LOGIN & REGISTRATION MODAL ======================== -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="authModalTitle">Welcome to FoodExpress</h2>
+          <p class="modal-subtitle">Sign in or create an account to save orders</p>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="authModal" aria-label="Close authentication modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="loginTabBtn" role="tab" aria-selected="true">Login</button>
+          <button type="button" class="auth-tab" id="signupTabBtn" role="tab" aria-selected="false">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address *</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+            <span class="field-error" id="loginEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password *</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="Minimum 6 characters" required />
+              <button type="button" class="toggle-pass-btn" data-target="loginPassword" aria-label="Show password">Show</button>
+            </div>
+            <span class="field-error" id="loginPasswordError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Login to FoodExpress</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form hidden" novalidate>
+          <div class="form-group">
+            <label for="signupName">Full Name *</label>
+            <input type="text" id="signupName" placeholder="e.g. Priya Nair" required />
+            <span class="field-error" id="signupNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address *</label>
+            <input type="email" id="signupEmail" placeholder="priya@example.com" required />
+            <span class="field-error" id="signupEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPhone">Mobile Number *</label>
+            <input type="tel" id="signupPhone" placeholder="10-digit Indian mobile" maxlength="10" required />
+            <span class="field-error" id="signupPhoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Create Password *</label>
+            <div class="password-wrap">
+              <input type="password" id="signupPassword" placeholder="At least 6 characters" required />
+              <button type="button" class="toggle-pass-btn" data-target="signupPassword" aria-label="Show password">Show</button>
+            </div>
+            <span class="field-error" id="signupPasswordError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password *</label>
+            <input type="password" id="signupConfirm" placeholder="Re-enter password" required />
+            <span class="field-error" id="signupConfirmError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== LEGAL INFO MODAL ======================== -->
+  <div class="modal-backdrop hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="legalModalTitle">Policy</h2>
+        <button type="button" class="close-btn" data-close-modal="legalModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================== TOAST NOTIFICATIONS ======================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
